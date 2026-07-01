@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Licenciado — Fullerz</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="licenciado.css">
+</head>
+
+<body id="licenciado-page">
+  <nav id="navbar">
+    <a href="index.html">← Volver</a>
+    <span>Licenciado</span>
+  </nav>
+
+  <section id="licenciado-hero">
+     <button id="btn-rotar">↻ Girar</button>
+    <div id="modelo-wrapper">
+      <h1 id="titulo-licenciado">Licenciado</h1>
+      <div id="modelo-3d"></div>
+      <div id="inventario-izq">
+  <div class="item-inventario" data-modelo="balonmicro.glb">
+    <canvas></canvas>
+    <p>Balón de micro</p>
+    <p class="desc-item">El que nunca falta los domingos, se lo robó al patas.</p>
+  </div>
+  <div class="item-inventario" data-modelo="croydon.glb">
+    <canvas></canvas>
+    <p>Croydon</p>
+    <p class="desc-item">Sus tenis favoritos para el lunes,martes,miercoles,jueves,viernes,sabado,domingo.</p>
+  </div>
+  <div class="item-inventario" data-modelo="divinacomedia.glb">
+    <canvas></canvas>
+    <p>La Divina Comedia</p>
+    <p class="desc-item">La compró para verse intelectual. Va en la página 4 hace dos años.</p>
+  </div>
+  <div class="item-inventario" data-modelo="dt-roja.glb">
+    <canvas></canvas>
+    <p>DT</p>
+    <p class="desc-item">Su otra pasión sobre dos ruedas, cuando la Gravity Bike muera.</p>
+  </div>
+  <div class="item-inventario" data-modelo="gravytybike.glb">
+    <canvas></canvas>
+    <p>Gravity Bike</p>
+    <p class="desc-item">Morro abajo, pegado de la ambulancia. SE DESBOCO ESA MULA.</p>
+  </div>
+</div>
+
+<div id="inventario-der">
+  <div class="item-inventario" data-modelo="jersey.glb">
+    <canvas></canvas>
+    <p>Jersey de Hockey</p>
+    <p class="desc-item">Lo usa para verse rudo, nunca ha jugado hockey en su vida.</p>
+  </div>
+  <div class="item-inventario" data-modelo="pantera.glb">
+    <canvas></canvas>
+    <p>Vinilo de Pantera</p>
+    <p class="desc-item">Lo toca de fondo cuando saca la guitarra por las noches.</p>
+  </div>
+  <div class="item-inventario" data-modelo="silvias15.glb">
+    <canvas></canvas>
+    <p>Silvia S15</p>
+    <p class="desc-item">El carro de sus sueños. Por ahora solo existe en sus juegos.</p>
+  </div>
+  <div class="item-inventario" data-modelo="skyrim.glb">
+    <canvas></canvas>
+    <p>Skyrim</p>
+    <p class="desc-item">Lo único que lo mantiene quieto más de una hora seguida.</p>
+  </div>
+  <div class="item-inventario" data-modelo="warlock.glb">
+    <canvas></canvas>
+    <p>Guitarra Warlock</p>
+    <p class="desc-item">Toca de noche, mal, pero con mucho sentimiento.</p>
+  </div>
+</div>
+   
+  </section>
+  
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.128.0/build/three.module.js"
+    }
+  }
+  </script>
+  <script src="licenciado.js" type="module"></script>
+</body>
+</html>

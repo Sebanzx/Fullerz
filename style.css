@@ -1,0 +1,608 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital@1&family=Space+Grotesk:wght@700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #222;
+  color: white;
+}
+
+#navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 16px 40px;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#navbar a {
+  color: #00ff88;
+  text-decoration: none;
+  margin-left: 24px;
+  transition: color 0.2s ease;
+   transition: transform 0.2s ease, border 0.2s ease;
+}
+
+#navbar a:hover {
+    border: 2px solid #00ff88;
+  transform: translateY(-6px);
+background-color: #00ff88;
+color: #111;
+}
+
+#navbar span {
+   color: #00ff88;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+#fullerzInfo {
+  height: 100vh;
+  display: flex;  
+  flex-direction: column;
+  justify-content: center;
+ padding: 80px 40px;
+}
+
+#fullerzInfo h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 56px;
+  margin-bottom: 24px;
+}
+
+#fullerzInfo p {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 22px;
+  color: #aaaaaa;
+  max-width: 700px;
+}
+
+.linea-decorativa {
+  width: 60px;
+  height: 3px;
+  background-color: #00ff88;
+  margin-bottom: 24px;
+}
+
+.contador-fuller {
+  margin-top: 32px;
+  align-self: flex-end;
+  text-align: right;
+}
+
+.contador-label {
+  font-size: 13px;
+  color: #aaaaaa;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+#contador {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 24px;
+  color: #00ff88;
+}
+
+.tira-texto {
+  overflow: hidden;
+  padding: 20px 0;
+  border-top: 1px solid #333;
+  border-bottom: 1px solid #333;
+}
+
+.tira-track {
+  display: flex;
+  gap: 60px;
+  animation: mover 15s linear infinite;
+  white-space: nowrap;
+}
+
+.tira-track span {
+  font-size: 48px;
+  color: #333;
+  flex-shrink: 0;
+}
+
+#hero {
+  text-align: center;
+  padding: 60px 20px;
+  background-color: #111;
+  color: white;
+  border-bottom: 2px solid #00ff88;
+  height: 100vh;
+display: flex;
+flex-direction: column;
+justify-content: center;
+  background-image: url('pics/fondo.png');
+   background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+   position: relative;
+}
+
+#hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 0;
+}
+
+#hero a {
+    display: inline-block;
+  margin-top: 32px;
+  padding: 12px 32px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 255, 136, 0.3);
+  color: white;
+  border-radius: 50px;
+  text-decoration: none;
+  align-self: center;
+  transition: all 0.3s ease;
+}
+
+#hero a:hover{ 
+  background: rgba(0, 255, 136, 0.1);
+  border-color: rgba(0, 255, 136, 0.6);
+  transform: translateY(-4px);
+}
+#hero h1 {
+  font-size: 96px;
+  font-weight: 700;
+  letter-spacing: -2px;
+  line-height: 1;
+  color: rgb(255, 255, 255)
+  
+}
+
+#hero p {
+  font-size: 18px;
+  margin-top: 16px;
+  color: #aaaaaa;
+}
+
+
+#hero h1,
+#hero p,
+#hero a {
+  position: relative;
+  z-index: 1;
+}
+
+#amigos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+ padding: 80px 40px;
+  justify-content: center;
+}
+
+.tarjeta {
+  background-color: #1a1a1a;
+  color: white;
+  border-radius: 12px;
+  padding: 24px;
+  width: 280px;
+  text-align: center;
+  transition: transform 0.2s ease, border 0.2s ease;
+  border: 1px solid transparent;
+  opacity: 0;
+transform: translateY(40px);
+transition: opacity 0.6s ease, transform 0.6s ease, border 0.2s ease;
+}
+
+.tarjeta.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tarjeta:hover {
+  border: 1px solid #00ff88;
+  transform: translateY(-6px);
+}
+
+.tarjeta img {
+    width:100%;
+    border-radius:20%;
+    margin-bottom:12px;
+}
+
+#details {
+ padding: 80px 40px;
+display: flex;
+flex-direction: column;
+gap:80px;
+
+}
+
+.perfil {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 60px;
+}
+
+.perfil-img-container {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.perfil-img-container.visible {
+  opacity: 1;
+}
+
+.perfil-texto {
+  position: relative;
+  z-index: 2;
+  padding: 40px;
+  background: linear-gradient(to right, rgba(0,0,0,0.8), rgba(0,0,0,0.3));
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start
+}
+
+
+.perfil img {
+  width: 400px;
+  border-radius: 12px;
+}
+
+.perfil-info {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.perfil-info h2 {
+  font-size: 36px;
+  color : white ;
+  margin-bottom: 12px;  
+}
+
+.perfil-username {
+  font-size: 14px;
+  color: #00ff88;
+  margin-bottom: 12px;
+}
+
+.perfil-descripcion {
+  font-size: 16px;
+  color: #aaaaaa;
+  margin-top: 12px;
+}
+
+.player {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.play-btn {
+  background: transparent;
+  border: 2px solid #00ff88;
+  color: #00ff88;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.play-btn:hover {
+  background-color: #00ff88;
+  color: #111;
+}
+
+.song-name {
+  font-size: 13px;
+  color: #aaaaaa;
+  letter-spacing: 1px;
+}
+
+.perfil-invertido {
+  flex-direction: row-reverse;
+}
+
+.tarjeta h2 { 
+
+font-size: 22px;
+  margin-bottom: 8px;
+  color: #ffffff;
+ }
+
+ .tarjeta p {
+  font-size: 14px;
+  margin-bottom: 8px;
+  color: #aaaaaa;
+ }
+
+ .barra-fondo {
+  background-color : #333333;
+  border-radius: 8px;
+  height: 4px;
+  width: 100%;
+ }
+
+ .barra-relleno {
+  background-color: #00ff88;
+  border-radius: 4px;
+  height: 8px;
+ }
+
+ .stat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.stat span {
+  width: 80px;
+  font-size: 13px;
+  color: #aaaaaa;
+  text-align: right;
+}
+
+.barra-fondo {
+  flex: 1;
+}
+
+.tarjeta .dato {
+  font-size: 13px;
+  color:#00ff88;
+  margin-top: 12px;
+  overflow: visible;
+}
+
+.perfil-img-container {
+  position: relative;
+  width: 400px;
+  min-width: 400px;
+  overflow: visible;
+}
+.perfil-img-container img:first-child {
+  width: 100%;
+  border-radius: 12px;
+  display: block;
+}
+
+    .perfil-img-container:hover .sticker:nth-child(2) {
+  opacity: 1;
+  transform: scale(1) rotate(-15deg);
+  transition-delay: 0s;
+}
+
+    .perfil-img-container:hover .sticker:nth-child(3) {
+  opacity: 1;
+  transform: scale(1) rotate(15deg);
+  transition-delay: 0.1s;
+}
+
+    .perfil-img-container:hover .sticker:nth-child(4) {
+  opacity: 1;
+  transform: scale(1) translateX(-50%) rotate(-10deg);
+  transition-delay: 0.2s;
+}
+
+.glow-azul img:first-child {
+  box-shadow: 0 0 30px rgba(0, 60, 255, 0.4);
+}
+
+.glow-rojo img:first-child {
+  box-shadow: 0 0 30px rgba(255, 0, 0, 0.4);
+}
+
+.glow-verde img:first-child {
+  box-shadow: 0 0 30px rgba(0, 255, 136, 0.4);
+}
+
+.sticker {
+  position: absolute;
+  width: 100px !important;
+  border-radius: 8px;
+  opacity: 0;
+  transform: scale(0);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+
+.sticker-azul {
+  filter: drop-shadow(0 0 6px rgb(0, 60, 255));
+}
+
+.sticker-verde {
+  filter: drop-shadow(0 0 6px green); 
+} 
+
+
+.sticker-rojo {
+  filter: drop-shadow(0 0 6px red);
+}
+
+#other-fullers {
+  display: none;
+  padding: 40px;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+#other-fullers-btn {
+  text-align: center;
+  padding: 40px 0;
+}
+
+#other-fullers-btn button
+{
+  
+  padding: 12px 24px;
+  border: 2px solid #00ff88;
+  color: #00ff88;
+  background-color: #000000;
+  border-radius: 8px;
+  text-decoration: none;
+  align-self: center;
+  transition: transform 0.2s ease, border 0.2s ease;
+}
+
+#other-fullers-btn button:hover {
+
+ border: 2px solid #00ff88;
+  transform: translateY(-6px);
+background-color: #00ff88;
+color: #111;
+}
+
+.carrusel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.carrusel-track {
+  display: flex;
+  gap: 0;
+  height: 100%;
+  animation: mover 3s linear infinite;
+}
+
+.carrusel img {
+  height: 100%;
+  width: auto;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+@keyframes mover {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+#footer {
+  text-align: center;
+  padding: 40px;
+  background-color: #111;
+  color: #aaaaaa;
+  border-top: 2px solid #00ff88;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  width: 100%;
+}
+
+#btn-voz {
+  margin-top: 24px;
+  padding: 12px 24px;
+  border: 2px solid #00ff88;
+  color: #00ff88;
+  background-color: transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  letter-spacing: 1px;
+  transition: all 0.2s ease;
+  width: fit-content;
+}
+
+#btn-voz:hover {
+  background-color: #00ff88;
+  color: #111;
+}
+
+.tema-azul .perfil-username,
+.tema-azul .play-btn,
+.tema-azul .song-name {
+  color: rgb(0, 166, 255);
+}
+
+.tema-azul .play-btn {
+  border-color: rgb(0, 166, 255);
+}
+
+.tema-rojo .perfil-username,
+.tema-rojo .song-name {
+  color: rgb(255, 0, 0);
+}
+
+.tema-rojo .play-btn {
+  color: rgb(255, 0, 0);
+  border-color: rgb(255, 0, 0);
+}
+
+.tema-verde .perfil-username,
+.tema-verde .song-name {
+  color: rgb(2, 255, 137);
+}
+
+.tema-verde .play-btn {
+  color: rgb(2, 255, 137);
+  border-color: rgb(2, 255, 137);
+}
+
+.tema-azul .play-btn:hover {
+  background-color: rgb(0, 166, 255);
+  color: #111;
+}
+
+.tema-rojo .play-btn:hover {
+  background-color: rgb(255, 0, 0);
+  color: #111;
+}
+
+.tema-verde .play-btn:hover {
+  background-color: rgb(2, 255, 137);
+  color: #111;
+}
+
+.player {
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
+.song-name {
+  white-space: nowrap;
+}
+
+.btn-glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 12px 32px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.btn-glass:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.4);
+}
